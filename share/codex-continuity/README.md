@@ -17,7 +17,7 @@ the first incomplete step.
 
 ## Current release
 
-- Version: `1.1.0`
+- Version: `1.1.1`
 - Separate account-local Review Site and local profile for each ChatGPT/Sites
   account, including when accounts share one Windows installation
 - Signed outbound-only iPhone pairing; no desktop browser or inbound listener
@@ -38,4 +38,3 @@ The immutable `releases/1.0.0/` directory remains available for verification
 of the prior release. New installations and updates should follow the current
 hash-pinned instructions in
 [`share/david-codex-continuity-bootstrap.md`](../david-codex-continuity-bootstrap.md).
-

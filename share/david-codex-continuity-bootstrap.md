@@ -54,16 +54,17 @@ https://github.com/Aicollision/Codelibrary/tree/main/share/codex-continuity
 
 - Plugin: `remote-screenshot-previews`
 - Display name: `David Communications & Review`
-- Version: `1.1.0`
-- Download: [remote-screenshot-previews-1.1.0.zip](https://raw.githubusercontent.com/Aicollision/Codelibrary/7f976197e580236fe9493c662cc205d1b6d19c62/share/codex-continuity/releases/1.1.0/remote-screenshot-previews-1.1.0.zip)
-- SHA-256: `0d3c9f21519d1203e6cff298b77e170ede08c3e8bcd2c5c4ce6747c423fe4323`
+- Version: `1.1.1`
+- Download: [remote-screenshot-previews-1.1.1.zip](https://raw.githubusercontent.com/Aicollision/Codelibrary/98e7d45950743f6c3819e36e4a93210d010b82d8/share/codex-continuity/releases/1.1.1/remote-screenshot-previews-1.1.1.zip)
+- SHA-256: `f85b9cd0d4d53ffeb0c1011bcc4d43749882187f25f9cb95e8e754a9eacd4c77`
 - Hook SHA-256: `a3a29929848a40c4fb1a8ef7b18e33ed72004e6b909d4750ef8206aaf31a3426`
 - Private Site template: `David Continuity Approval Inbox`
 - Version: `1.1.0`
 - Download: [david-approval-inbox-site-1.1.0.zip](https://raw.githubusercontent.com/Aicollision/Codelibrary/7f976197e580236fe9493c662cc205d1b6d19c62/share/codex-continuity/releases/1.1.0/david-approval-inbox-site-1.1.0.zip)
 - SHA-256: `4847a30c1475ff5b778582fc0bea414d182210e9499f9be96fae92f0bc3f5e12`
 - Machine-readable release: [latest.json](https://raw.githubusercontent.com/Aicollision/Codelibrary/main/share/codex-continuity/latest.json)
-- Checksum file: [SHA256SUMS.txt](https://raw.githubusercontent.com/Aicollision/Codelibrary/7f976197e580236fe9493c662cc205d1b6d19c62/share/codex-continuity/releases/1.1.0/SHA256SUMS.txt)
+- Plugin checksum file: [SHA256SUMS.txt](https://raw.githubusercontent.com/Aicollision/Codelibrary/98e7d45950743f6c3819e36e4a93210d010b82d8/share/codex-continuity/releases/1.1.1/SHA256SUMS.txt)
+- Site checksum file: [SHA256SUMS.txt](https://raw.githubusercontent.com/Aicollision/Codelibrary/7f976197e580236fe9493c662cc205d1b6d19c62/share/codex-continuity/releases/1.1.0/SHA256SUMS.txt)
 
 ## Procedure
 
@@ -90,11 +91,11 @@ https://github.com/Aicollision/Codelibrary/tree/main/share/codex-continuity
    - Run the cachebuster helper, validate, read the marketplace name, and
      reinstall using the supported Codex plugin command.
    - Do not hand-edit an existing marketplace during an update.
-6. Verify the package manifest's base version is exactly `1.1.0`, plus the
+6. Verify the package manifest's base version is exactly `1.1.1`, plus the
    expected skill, continuity MCP server, relay scripts, per-profile Site-origin
    schema, Scheduled prompt and contract test, and default-discovered hook. The
    supported Codex cachebuster may make the installed/cache version
-   `1.1.0+codex.<single-cachebuster>`; accept that one suffix only when the
+   `1.1.1+codex.<single-cachebuster>`; accept that one suffix only when the
    inspected package contents and hook still match. Reject another base version
    or additional suffixes.
 7. Review and trust that local hook once when Codex marks it for review. The
@@ -252,4 +253,3 @@ https://github.com/Aicollision/Codelibrary/tree/main/share/codex-continuity
   exact live target. Version 1.1 includes no such adapter.
 - A preview is not approval. `Go` is not approval. A saved or reported response
   is not proof that the external action happened.
-
