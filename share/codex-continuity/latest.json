@@ -1,0 +1,25 @@
+{
+  "plugin": {
+    "name": "remote-screenshot-previews",
+    "display_name": "David Communications & Review",
+    "version": "1.0.0",
+    "download": "https://raw.githubusercontent.com/Aicollision/Codelibrary/863372bacd00df388da8aff86a6b0e4d8ce2b3bb/share/codex-continuity/releases/1.0.0/remote-screenshot-previews-1.0.0.zip",
+    "sha256": "e2b5ed82789ff34831097f3ae72c4224338ab96f603141cdcbb9ee5646e59626"
+  },
+  "private_site_template": {
+    "name": "david-approval-inbox-site",
+    "display_name": "David Continuity Approval Inbox",
+    "version": "1.0.0",
+    "download": "https://raw.githubusercontent.com/Aicollision/Codelibrary/863372bacd00df388da8aff86a6b0e4d8ce2b3bb/share/codex-continuity/releases/1.0.0/david-approval-inbox-site-1.0.0.zip",
+    "sha256": "ae72997fdfc77e452567b3acb63ceea815800547482db3090c2e53e215c6e849",
+    "project_id": null
+  },
+  "pairing_mode": "signed_outbound_phone_approval",
+  "continuation_mode": "manual_go",
+  "routing_mode": "shadow_only",
+  "automatic_external_actions": false,
+  "publisher_signature": {
+    "status": "not_bundled",
+    "unattended_update_qualified": false
+  }
+}

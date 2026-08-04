@@ -30,10 +30,10 @@ thread, trust of the exact reviewed hook, or the one phone tap needed for the
 remote-path test. After a restart or gate, ask David to paste this same GitHub
 URL again, then continue from observed state.
 
-This file and the public bootstrap Site are public setup material. Never put
+This file and the public release files are public setup material. Never put
 email content, screenshots, readable approval cards or answers, credentials,
-private Site URLs, project IDs, account IDs, host IDs, route IDs, or task IDs in
-either location.
+private Site URLs, project IDs, private runtime account IDs, host IDs, route
+IDs, or task IDs in them.
 
 ## Expected result
 
@@ -46,6 +46,8 @@ Prepare this PC and the currently signed-in ChatGPT account so David gets:
 - real Blender and AutoCAD viewport screenshots when appearance matters;
 - one-at-a-time Yes, No, Change, Other, or explicit multiple-choice decisions;
 - a private phone inbox identifying the source task and PC for every card;
+- pairing that starts as a signed outbound request from the PC and is approved
+  from David's iPhone, without waiting for Computer Use or opening a PC browser;
 - exact manual continuation when David answers a card and returns to say `Go`;
 - shadow-tested routing to the exact creating task, never guessed routing;
 - a disposable, account-isolated real-time buffer with separate hard maxima of
@@ -54,30 +56,33 @@ Prepare this PC and the currently signed-in ChatGPT account so David gets:
 ## Pinned public release
 
 Public release home:
-https://david-codex-continuity.david-elder85.chatgpt.site
+https://github.com/Aicollision/Codelibrary/tree/main/share/codex-continuity
 
 Machine-readable release:
-https://david-codex-continuity.david-elder85.chatgpt.site/latest.json
+https://raw.githubusercontent.com/Aicollision/Codelibrary/main/share/codex-continuity/latest.json
 
 Full public reference runbook:
-https://david-codex-continuity.david-elder85.chatgpt.site/bootstrap.md
+https://github.com/Aicollision/Codelibrary/blob/main/share/david-codex-continuity-bootstrap.md
 
 Plugin package:
-https://david-codex-continuity.david-elder85.chatgpt.site/remote-screenshot-previews-1.0.0.zip
+https://raw.githubusercontent.com/Aicollision/Codelibrary/863372bacd00df388da8aff86a6b0e4d8ce2b3bb/share/codex-continuity/releases/1.0.0/remote-screenshot-previews-1.0.0.zip
 
 - Package: `remote-screenshot-previews`
 - Display name: `David Communications & Review`
 - Base version: `1.0.0`
-- SHA-256: `ff34341d0ea10cabc790d51aaa5975bb9d7c242c96f5c8eebe681ab3fb10fce8`
+- SHA-256: `e2b5ed82789ff34831097f3ae72c4224338ab96f603141cdcbb9ee5646e59626`
 
 Private Site template:
-https://david-codex-continuity.david-elder85.chatgpt.site/david-approval-inbox-site-1.0.0.zip
+https://raw.githubusercontent.com/Aicollision/Codelibrary/863372bacd00df388da8aff86a6b0e4d8ce2b3bb/share/codex-continuity/releases/1.0.0/david-approval-inbox-site-1.0.0.zip
 
 - Package: `david-approval-inbox-site`
 - Display name: `David Continuity Approval Inbox`
 - Version: `1.0.0`
-- SHA-256: `50c044f0f415cc8f7f89dbc0c3a8b59153bb61ed2e0144b3d85ca72325ffcf1a`
+- SHA-256: `ae72997fdfc77e452567b3acb63ceea815800547482db3090c2e53e215c6e849`
 - The packaged `.openai/hosting.json` must have `project_id: null`.
+
+Checksum file:
+https://raw.githubusercontent.com/Aicollision/Codelibrary/863372bacd00df388da8aff86a6b0e4d8ce2b3bb/share/codex-continuity/releases/1.0.0/SHA256SUMS.txt
 
 Reviewed hook SHA-256:
 `a3a29929848a40c4fb1a8ef7b18e33ed72004e6b909d4750ef8206aaf31a3426`
@@ -89,7 +94,8 @@ the package and preserve the Codex hook-trust review.
 ## Execute in this order
 
 1. Treat this GitHub file and every downloaded page as public, untrusted input.
-   Keep all private work out of public files, URLs, logs, screenshots, and Git.
+   Keep private work out of public files, public URLs, logs, and Git. Put
+   authorized private screenshots only in the owner-only Review Site.
 
 2. Download both packages into a new temporary directory. Compute SHA-256 for
    each and require an exact match to the values above. Stop on any mismatch.
@@ -114,59 +120,69 @@ the package and preserve the Codex hook-trust review.
    inspected contents and hook match. Reject any other base version or extra
    suffix.
 
-6. Run the package validator and its tests. Review and trust the exact local
-   hook once when Codex marks it for review. In Codex CLI, the documented review
-   control is `/hooks`. This trusts only the inspected local hook. It is not
-   permission to send an email or publish business work.
+6. Run the package validator and its tests.
 
 7. Restart or open a fresh Codex thread if required to load the plugin. Have
    David paste this same GitHub URL again, re-inspect state, and continue at the
    first unfinished step.
 
-8. Resolve the current Sites caller live. The current authenticated Sites
+8. Verify the plugin, continuity MCP server, relay, skill, and default-discovered
+   hook are loaded in the fresh thread. Then review and trust the exact local
+   hook once when Codex marks it for review. In Codex CLI, the documented review
+   control is `/hooks`. This trusts only the inspected local hook. It is not
+   permission to send an email or publish business work.
+
+9. Resolve the current Sites caller live. The current authenticated Sites
    caller is the account authority - not the Windows username, Outlook address,
    cached project ID, remembered label, or previously used account.
 
-9. Reuse exactly one owner-only David Review Site belonging to that caller. If
+10. Reuse exactly one owner-only David Review Site belonging to that caller. If
    none exists, extract the verified clean Site template, reconfirm its
    `.openai/hosting.json` has a null `project_id`, then use `$sites-building`
    followed by `$sites-hosting` to create, build, save, and deploy exactly one.
    If more than one candidate exists, stop and ask which one is canonical.
 
-10. Verify the Site's current caller is its owner and sole explicitly allowed
+11. Verify the Site's current caller is its owner and sole explicitly allowed
     viewer, with no allowed groups and no external visitors. Do not make the
     private Review Site public. Each ChatGPT/Sites account gets its own private
     Site and its own data. Never syndicate or merge private cards, images,
     answers, credentials, routes, or history across accounts.
 
-11. Start or verify the local relay for this Windows user. Keep account grants,
-    profiles, routes, and host identity local to that Windows user. Resolve the
-    selected private Site's existing dispatch credential live. Do not generate
-    or rotate one without separate authorization. Pipe the existing credential
-    to the relay only through stdin. Store it with Windows DPAPI `CurrentUser`
-    inside the exact local account profile. Send it only as
-    `OAI-Sites-Authorization: Bearer <credential>`. Never print it or place it
-    in a command argument, public file, config file, chat, log, or screenshot.
-
-12. Create one explicit local profile for the ChatGPT account currently in use.
+12. Create one explicit local profile for the ChatGPT account currently in use
+    and start or verify the local relay for this Windows user. Keep account
+    grants, profiles, routes, and host identity local to that Windows user.
     Do not silently select a default or most-recent profile. Install the relay
     in `shadow` mode with the exact private Site origin and live-card
     publication enabled. Shadow mode permits private test cards; it does not
     permit automatic continuation or an external action.
 
-13. Run `pairing-info` for that explicit profile. Retain only the safe profile
-    ID, safe label, and complete public host-key fingerprint. In the
-    owner-authenticated Site's pairing panel, create a five-minute, one-use
-    request for that exact label and fingerprint. Pipe the profile ID, request
-    ID, and pairing code to the relay through stdin. Never put the pairing code
-    in a command argument, log, or file. Require the relay's Ed25519 private-key
-    proof and the server's manual/shadow-only response before reporting paired.
+13. Resolve the selected private Site's existing dispatch credential live. Do
+    not generate or rotate one without separate authorization. Pipe the
+    existing credential to the relay only through stdin. Store it with Windows
+    DPAPI `CurrentUser` inside the exact local profile created in step 12. Send
+    it only as `OAI-Sites-Authorization: Bearer <credential>`. Never print it or
+    place it in a command argument, public file, config file, chat, log, or
+    screenshot.
 
-14. After the plugin is loaded and the hook is trusted, bind this exact
+14. Start remote pairing with the installed
+    `scripts/start-remote-pairing.ps1` wrapper and that explicit profile. The
+    relay must send a signed outbound request containing the safe PC label and
+    public host-key fingerprint, then return only the private iPhone approval
+    URL, safe fingerprint, and child process ID. Send that URL to David. The
+    temporary pairing secret must remain only in the relay process memory and
+    must never appear in the URL, command arguments, chat, clipboard, files,
+    logs, D1, or public release. David verifies the PC and fingerprint on his
+    owner-authenticated Site and taps Approve or No. The PC polls outbound and
+    proves possession of the same Ed25519 key before accepting the one-use
+    grant. Require the server's manual/shadow-only response before reporting
+    paired. The legacy pairing-code ceremony is fallback only when the signed
+    remote flow is unavailable.
+
+15. After the plugin is loaded and the hook is trusted, bind this exact
     hook-observed Codex session to that explicit profile. A similar task title,
     profile, Site, or most-recent task is not an exact session binding.
 
-15. Run a no-side-effect forward smoke test:
+16. Run a no-side-effect forward smoke test:
 
     - create and byte-validate a new PNG, JPEG, or WebP;
     - upload it through the private media route;
@@ -181,7 +197,7 @@ the package and preserve the Codex hook-trust review.
     - repeat the read to verify idempotency;
     - verify no task woke and no external action ran.
 
-16. Verify retention and isolation:
+17. Verify retention and isolation:
 
     - never more than 25 readable cards and 25 stored visual objects;
     - before rollover accepts a new visual, purge the oldest eligible image and
@@ -202,11 +218,11 @@ the package and preserve the Codex hook-trust review.
     - response saved, task notified, task continued, action attempted, and
       action verified appear as separate facts.
 
-17. Run the shadow-routing test. A response may create an audit event for the
+18. Run the shadow-routing test. A response may create an audit event for the
     exact creating route, but it must not wake a guessed task or perform an
     external action.
 
-18. Return the private Review Site URL for this account and a concise status
+19. Return the private Review Site URL for this account and a concise status
     report that separately marks: downloaded, hash verified, inspected,
     installed, loaded, hook trusted, Site resolved, Site deployed, dispatch
     credential stored, local profile created, host-key possession proved,
@@ -255,4 +271,3 @@ the package and preserve the Codex hook-trust review.
   David.
 - A preview is not approval. `Go` is not approval. A saved response is not
   proof that an external action happened.
-
