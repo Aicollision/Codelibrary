@@ -1,21 +1,29 @@
 {
+  "release_version": "1.1.0",
+  "release_object_commit": "7f976197e580236fe9493c662cc205d1b6d19c62",
   "plugin": {
     "name": "remote-screenshot-previews",
     "display_name": "David Communications & Review",
-    "version": "1.0.0",
-    "download": "https://raw.githubusercontent.com/Aicollision/Codelibrary/863372bacd00df388da8aff86a6b0e4d8ce2b3bb/share/codex-continuity/releases/1.0.0/remote-screenshot-previews-1.0.0.zip",
-    "sha256": "e2b5ed82789ff34831097f3ae72c4224338ab96f603141cdcbb9ee5646e59626"
+    "version": "1.1.0",
+    "download": "https://raw.githubusercontent.com/Aicollision/Codelibrary/7f976197e580236fe9493c662cc205d1b6d19c62/share/codex-continuity/releases/1.1.0/remote-screenshot-previews-1.1.0.zip",
+    "sha256": "0d3c9f21519d1203e6cff298b77e170ede08c3e8bcd2c5c4ce6747c423fe4323",
+    "hook_sha256": "a3a29929848a40c4fb1a8ef7b18e33ed72004e6b909d4750ef8206aaf31a3426"
   },
   "private_site_template": {
     "name": "david-approval-inbox-site",
     "display_name": "David Continuity Approval Inbox",
-    "version": "1.0.0",
-    "download": "https://raw.githubusercontent.com/Aicollision/Codelibrary/863372bacd00df388da8aff86a6b0e4d8ce2b3bb/share/codex-continuity/releases/1.0.0/david-approval-inbox-site-1.0.0.zip",
-    "sha256": "ae72997fdfc77e452567b3acb63ceea815800547482db3090c2e53e215c6e849",
-    "project_id": null
+    "version": "1.1.0",
+    "download": "https://raw.githubusercontent.com/Aicollision/Codelibrary/7f976197e580236fe9493c662cc205d1b6d19c62/share/codex-continuity/releases/1.1.0/david-approval-inbox-site-1.1.0.zip",
+    "sha256": "4847a30c1475ff5b778582fc0bea414d182210e9499f9be96fae92f0bc3f5e12",
+    "project_id": null,
+    "readable_card_limit": 25,
+    "visual_object_limit": 25
   },
-  "pairing_mode": "signed_outbound_phone_approval",
+  "account_routing": "explicit_profile_site_origin",
+  "pairing_mode": "signed_outbound_remote_approval",
   "continuation_mode": "manual_go",
+  "scheduled_response_reporting": true,
+  "direct_task_wake": false,
   "routing_mode": "shadow_only",
   "automatic_external_actions": false,
   "publisher_signature": {
@@ -23,3 +31,4 @@
     "unattended_update_qualified": false
   }
 }
+
