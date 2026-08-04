@@ -1,0 +1,2 @@
+0d3c9f21519d1203e6cff298b77e170ede08c3e8bcd2c5c4ce6747c423fe4323  remote-screenshot-previews-1.1.0.zip
+4847a30c1475ff5b778582fc0bea414d182210e9499f9be96fae92f0bc3f5e12  david-approval-inbox-site-1.1.0.zip
