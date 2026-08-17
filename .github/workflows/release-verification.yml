@@ -1,0 +1,126 @@
+name: Release verification
+
+on:
+  pull_request:
+    paths:
+      - "share/codex-continuity/**"
+      - ".github/workflows/release-verification.yml"
+  push:
+    branches: [main]
+    paths:
+      - "share/codex-continuity/**"
+      - ".github/workflows/release-verification.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: release-verification-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          fetch-depth: 0
+
+      - name: Reject changes to published release directories
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        shell: bash
+        run: |
+          set -euo pipefail
+          while IFS=$'\t' read -r status path rest; do
+            case "$path" in
+              share/codex-continuity/releases/*/*)
+                release_dir="${path%/*}"
+                if git cat-file -e "$BASE_SHA:$release_dir" 2>/dev/null; then
+                  echo "::error file=$path::Published release directories are immutable."
+                  exit 1
+                fi
+                if [[ "$status" != A* ]]; then
+                  echo "::error file=$path::A new release may only add files."
+                  exit 1
+                fi
+                ;;
+            esac
+          done < <(git diff --name-status "$BASE_SHA" "$HEAD_SHA")
+
+      - name: Validate release manifest and artifacts
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 - <<'PY'
+          import hashlib
+          import json
+          import pathlib
+          import re
+          import urllib.request
+
+          manifest_path = pathlib.Path("share/codex-continuity/latest.json")
+          manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+          full_sha = re.compile(r"^[0-9a-f]{40}$")
+          digest = re.compile(r"^[0-9a-f]{64}$")
+          raw_url = re.compile(
+              r"^https://raw\.githubusercontent\.com/Aicollision/Codelibrary/"
+              r"(?P<commit>[0-9a-f]{40})/(?P<path>.+)$"
+          )
+
+          required_top = {"release_version", "release_object_commit", "plugin", "private_site_template"}
+          missing = required_top - manifest.keys()
+          if missing:
+              raise SystemExit(f"latest.json is missing: {sorted(missing)}")
+          if not full_sha.fullmatch(manifest["release_object_commit"]):
+              raise SystemExit("release_object_commit must be a full lowercase commit SHA")
+
+          assets = (
+              ("plugin", manifest["plugin"]),
+              ("private_site_template", manifest["private_site_template"]),
+          )
+          for label, asset in assets:
+              for key in ("name", "version", "release_object_commit", "download", "sha256"):
+                  if not asset.get(key):
+                      raise SystemExit(f"{label}.{key} is required")
+              if not full_sha.fullmatch(asset["release_object_commit"]):
+                  raise SystemExit(f"{label}.release_object_commit must be a full lowercase SHA")
+              if not digest.fullmatch(asset["sha256"]):
+                  raise SystemExit(f"{label}.sha256 must be a lowercase SHA-256 digest")
+
+              match = raw_url.fullmatch(asset["download"])
+              if not match:
+                  raise SystemExit(f"{label}.download must be an immutable raw GitHub URL")
+              if match["commit"] != asset["release_object_commit"]:
+                  raise SystemExit(f"{label} download commit does not match its release_object_commit")
+
+              prefix = f"share/codex-continuity/releases/{asset['version']}/"
+              if not match["path"].startswith(prefix):
+                  raise SystemExit(f"{label} download is outside its versioned release directory")
+
+              with urllib.request.urlopen(asset["download"], timeout=30) as response:
+                  payload = response.read()
+              actual = hashlib.sha256(payload).hexdigest()
+              if actual != asset["sha256"]:
+                  raise SystemExit(f"{label} SHA-256 mismatch: expected {asset['sha256']}, got {actual}")
+
+              filename = match["path"].rsplit("/", 1)[-1]
+              sums_url = (
+                  f"https://raw.githubusercontent.com/Aicollision/Codelibrary/"
+                  f"{asset['release_object_commit']}/{prefix}SHA256SUMS.txt"
+              )
+              with urllib.request.urlopen(sums_url, timeout=30) as response:
+                  sums = response.read().decode("utf-8")
+              expected_line = f"{asset['sha256']}  {filename}"
+              if expected_line not in sums.splitlines():
+                  raise SystemExit(f"{label} is not recorded correctly in SHA256SUMS.txt")
+
+          if manifest["plugin"]["version"] != manifest["release_version"]:
+              raise SystemExit("plugin.version must match release_version")
+          print("Release manifest, immutable URLs, artifacts, and checksums verified.")
+          PY
